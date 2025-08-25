@@ -21,7 +21,7 @@ passport.serializeUser(function (user, done) {
 
 passport.deserializeUser(function (id, done) {
   co(function* () {
-    var user = yield Users.findById(id);
+    var user = yield Users.findByPk(id);
     done(null, user);
   });
 });
@@ -178,7 +178,7 @@ passport.use(
               transaction: t,
             });
           } else {
-            user = yield Users.findById(tpUser.b_user_id, {
+            user = yield Users.findByPk(tpUser.b_user_id, {
               transaction: t,
             });
           }
@@ -257,7 +257,7 @@ passport.use(
               transaction: t,
             });
           } else {
-            user = yield Users.findById(tpUser.b_user_id, {
+            user = yield Users.findByPk(tpUser.b_user_id, {
               transaction: t,
             });
           }
@@ -361,7 +361,7 @@ passport.use(
               transaction: t,
             });
           } else {
-            user = yield Users.findById(tpUser.b_user_id, {
+            user = yield Users.findByPk(tpUser.b_user_id, {
               transaction: t,
             });
           }

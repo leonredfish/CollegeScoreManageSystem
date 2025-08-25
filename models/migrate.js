@@ -14,6 +14,7 @@ var defines = require('../common/Defines.js');
 var _ = require('lodash');
 var pluck = require('arr-pluck');
 var queryInterface = db.getQueryInterface();
+var schema = db.options.define.schema || 'public';
 var ROLE_USER_ID = defines.User.Type.user;
 var ROLE_OWNER_ID = defines.User.Type.owner;
 var ROLE_OPERATOR_ID = defines.User.Type.operator;
@@ -126,7 +127,7 @@ function* b_user_seed(t) {
   ];
 
   for (var i = 0; i < users.length; i++) {
-    yield db.models.b_user.findCreateFind({
+    yield db.models.b_user.findOrCreate({
       where: users[i],
       transaction: t,
     });
@@ -158,10 +159,21 @@ function* b_role_seed(t) {
   ];
 
   for (var i = 0; i < roles.length; i++) {
-    yield db.models.b_role.upsert(roles[i], {
+    const [instance, created] = yield db.models.b_role.findOrCreate({
+      where: {id: roles[i].id},
+      defaults: roles[i],
       transaction: t,
     });
+
+    if (!created) {
+      yield instance.update(roles[i], {transaction: t});
+    }
   }
+  // for (var i = 0; i < roles.length; i++) {
+  //   yield db.models.b_role.upsert(roles[i], {
+  //     transaction: t,
+  //   });
+  // }
 }
 
 function* b_user_role_seed(t) {
@@ -190,10 +202,21 @@ function* b_user_role_seed(t) {
   ];
 
   for (var i = 0; i < user_roles.length; i++) {
-    yield db.models.b_user_role.upsert(user_roles[i], {
+    const [instance, created] = yield db.models.b_user_role.findOrCreate({
+      where: {id: user_roles[i].id},
+      defaults: user_roles[i],
       transaction: t,
     });
+
+    if (!created) {
+      yield instance.update(user_roles[i], {transaction: t});
+    }
   }
+  // for (var i = 0; i < user_roles.length; i++) {
+  //   yield db.models.b_user_role.upsert(user_roles[i], {
+  //     transaction: t,
+  //   });
+  // }
 }
 
 var modulesList = [
@@ -729,10 +752,22 @@ function* b_module_seed(t) {
     }
   }
   for (var i = 0; i < modules.length; i++) {
-    yield db.models.b_module.upsert(modules[i], {
+    const [instance, created] = yield db.models.b_module.findOrCreate({
+      where: {id: modules[i].id},
+      defaults: modules[i],
       transaction: t,
     });
+
+    if (!created) {
+      yield instance.update(modules[i], {transaction: t});
+    }
   }
+  // for (var i = 0; i < modules.length; i++) {
+  //   yield db.models.b_module.upsert(modules[i], {
+  //     transaction: t,
+  //     conflictFields: ['id'],
+  //   });
+  // }
 }
 
 function* b_role_module_seed(t) {
@@ -763,30 +798,65 @@ function* b_role_module_seed(t) {
   }
 
   for (var i = 0; i < role_modules.length; i++) {
-    yield db.models.b_role_module.upsert(role_modules[i], {
+    const [instance, created] = yield db.models.b_role_module.findOrCreate({
+      where: {id: role_modules[i].id},
+      defaults: role_modules[i],
       transaction: t,
     });
+
+    if (!created) {
+      yield instance.update(role_modules[i], {transaction: t});
+    }
   }
+  // for (var i = 0; i < role_modules.length; i++) {
+  //   yield db.models.b_role_module.upsert(role_modules[i], {
+  //     transaction: t,
+  //   });
+  // }
 }
 
 function* b_default_program_effect_seed(t) {
-  yield db.models.b_default_program_effect.upsert(
-    {
-      id: 1,
-      screen_classify_id: 1,
-      direction: 1,
-      speed: 1,
-      max_words: 160,
-      font_size: 16,
-      font: '宋体',
-      in_effect: 0,
-      out_effect: 0,
-      stop_times: 0,
-    },
-    {
-      transaction: t,
-    },
-  );
+  const data = {
+    id: 1,
+    screen_classify_id: 1,
+    direction: 1,
+    speed: 1,
+    max_words: 160,
+    font_size: 16,
+    font: '宋体',
+    in_effect: 0,
+    out_effect: 0,
+    stop_times: 0,
+  };
+  const [
+    instance,
+    created,
+  ] = yield db.models.b_default_program_effect.findOrCreate({
+    where: {id: data.id},
+    defaults: data,
+    transaction: t,
+  });
+
+  if (!created) {
+    yield instance.update(data, {transaction: t});
+  }
+  // yield db.models.b_default_program_effect.upsert(
+  //   {
+  //     id: 1,
+  //     screen_classify_id: 1,
+  //     direction: 1,
+  //     speed: 1,
+  //     max_words: 160,
+  //     font_size: 16,
+  //     font: '宋体',
+  //     in_effect: 0,
+  //     out_effect: 0,
+  //     stop_times: 0,
+  //   },
+  //   {
+  //     transaction: t,
+  //   },
+  // );
 }
 
 function* b_location_type_seed(t) {
@@ -818,10 +888,21 @@ function* b_location_type_seed(t) {
     },
   ];
   for (var i = 0; i < locations.length; i++) {
-    yield db.models.b_location_type.upsert(locations[i], {
+    const [instance, created] = yield db.models.b_location_type.findOrCreate({
+      where: {id: locations[i].id},
+      defaults: locations[i],
       transaction: t,
     });
+
+    if (!created) {
+      yield instance.update(locations[i], {transaction: t});
+    }
   }
+  // for (var i = 0; i < locations.length; i++) {
+  //   yield db.models.b_location_type.upsert(locations[i], {
+  //     transaction: t,
+  //   });
+  // }
 }
 
 function* b_mode_seed(t) {
@@ -846,12 +927,22 @@ function* b_mode_seed(t) {
       explain: defines.mode[3].explain,
     },
   ];
-
   for (var i = 0; i < modes.length; i++) {
-    yield db.models.b_mode.upsert(modes[i], {
+    const [instance, created] = yield db.models.b_mode.findOrCreate({
+      where: {id: modes[i].id},
+      defaults: modes[i],
       transaction: t,
     });
+
+    if (!created) {
+      yield instance.update(modes[i], {transaction: t});
+    }
   }
+  // for (var i = 0; i < modes.length; i++) {
+  //   yield db.models.b_mode.upsert(modes[i], {
+  //     transaction: t,
+  //   });
+  // }
 }
 
 function* b_module_list_seed(t) {
@@ -874,17 +965,26 @@ function* b_module_list_seed(t) {
       cable: '',
     },
   ];
-
   for (var i = 0; i < modules_list.length; i++) {
-    yield db.models.b_module_list.upsert(modules_list[i], {
+    const [instance, created] = yield db.models.b_module_list.findOrCreate({
+      where: {id: modules_list[i].id},
+      defaults: modules_list[i],
       transaction: t,
     });
+    if (!created) {
+      yield instance.update(modules_list[i], {transaction: t});
+    }
   }
+  // for (var i = 0; i < modules_list.length; i++) {
+  //   yield db.models.b_module_list.upsert(modules_list[i], {
+  //     transaction: t,
+  //   });
+  // }
 }
 
 function* b_status_main_seed(t) {
   for (var seed of defines.status) {
-    yield db.models.b_status_main.findCreateFind({
+    yield db.models.b_status_main.findOrCreate({
       where: seed.b_status_main,
       transaction: t,
     });
@@ -894,7 +994,7 @@ function* b_status_main_seed(t) {
 function* b_status_seed(t) {
   for (var seed of defines.status) {
     for (var status of seed.b_status) {
-      yield db.models.b_status.findCreateFind({
+      yield db.models.b_status.findOrCreate({
         where: {
           b_status_main_id: seed.b_status_main.id,
           val: status.val,
@@ -908,35 +1008,60 @@ function* b_status_seed(t) {
 }
 
 function* b_distribution_benefit_seed(t) {
-  yield db.models.b_distribution_benefit.upsert(
-    {
-      id: 1,
-      name: '默认分享模式',
-      start_date: '2016-01-01 00:00:00',
-      end_date: '2116-01-01 00:00:00',
-      explain: '所有未规定的设备商，均按此规则',
-    },
-    {
+  const data = {
+    id: 1,
+    name: '默认分享模式',
+    start_date: '2016-01-01 00:00:00',
+    end_date: '2116-01-01 00:00:00',
+    explain: '所有未规定的设备商，均按此规则',
+  };
+  const [instance, created] =
+    yield db.models.b_distribution_benefit.findOrCreate({
+      where: {id: data.id},
+      defaults: data,
       transaction: t,
-    },
-  );
+    });
+  if (!created) {
+    yield instance.update(data, {transaction: t});
+  }
+  // yield db.models.b_distribution_benefit.upsert(
+  //   {
+  //     id: 1,
+  //     name: '默认分享模式',
+  //     start_date: '2016-01-01 00:00:00',
+  //     end_date: '2116-01-01 00:00:00',
+  //     explain: '所有未规定的设备商，均按此规则',
+  //   },
+  //   {
+  //     transaction: t,
+  //   },
+  // );
 }
-
 function* b_screen_match_method_seed(t) {
   var match_method_list = defines.screen_match_method_list;
   for (var i = 0; i < match_method_list.length; i++) {
-    yield db.models.b_screen_match_method.upsert(match_method_list[i], {
+    const [instance, created] = yield db.models.b_screen_match_method.findOrCreate({
+      where: {id: match_method_list[i].id},
+      defaults: match_method_list[i],
       transaction: t,
     });
+    if (!created) {
+      yield instance.update(match_method_list[i], {transaction: t});
+    }
   }
+  // for (var i = 0; i < match_method_list.length; i++) {
+  //   yield db.models.b_screen_match_method.upsert(match_method_list[i], {
+  //     transaction: t,
+  //   });
+  // }
 }
 
 function* c_client_list() {
   var tbl = 'c_client_list';
-  var cols = yield queryInterface.describeTable(tbl);
+  var cols = yield queryInterface.describeTable(tbl, {schema});
 
   if (!cols.remove_date) {
-    yield queryInterface.addColumn(tbl, 'remove_date', {
+    yield queryInterface.addColumn({schema, tableName: tbl}, 'remove_date', {
       type: sequelize.DATE,
       allowNull: true,
       autoIncrement: false,
@@ -992,10 +1117,10 @@ function* c_client_list_seed(t) {
 
 function* b_user_interest() {
   var tbl = 'b_user_interest';
-  var cols = yield queryInterface.describeTable(tbl);
+  var cols = yield queryInterface.describeTable(tbl, {schema});
 
   if (!cols.status) {
-    yield queryInterface.addColumn(tbl, 'status', {
+    yield queryInterface.addColumn({schema, tableName: tbl}, 'status', {
       type: sequelize.INTEGER(11),
       allowNull: false,
       autoIncrement: false,
@@ -1005,7 +1130,7 @@ function* b_user_interest() {
   }
 
   if (!cols.rdate) {
-    yield queryInterface.addColumn(tbl, 'rdate', {
+    yield queryInterface.addColumn({schema, tableName: tbl}, 'rdate', {
       type: sequelize.DATE,
       allowNull: true,
       autoIncrement: false,
@@ -1072,10 +1197,10 @@ function* removeIndex(tableName, columnName) {
 
 function* b_user() {
   var tbl = 'b_user';
-  var cols = yield queryInterface.describeTable(tbl);
+  var cols = yield queryInterface.describeTable(tbl, {schema});
 
   if (!cols.referral_code) {
-    yield queryInterface.addColumn(tbl, 'referral_code', {
+    yield queryInterface.addColumn({schema, tableName: tbl}, 'referral_code', {
       type: sequelize.STRING(5),
       allowNull: true,
       defaultValue: null,
@@ -1086,10 +1211,10 @@ function* b_user() {
 
 function* b_virtual_screen() {
   var tbl = 'b_virtual_screen';
-  var cols = yield queryInterface.describeTable(tbl);
+  var cols = yield queryInterface.describeTable(tbl, {schema});
 
   if (!cols.rentTimeUnit) {
-    yield queryInterface.addColumn(tbl, 'rentTimeUnit', {
+    yield queryInterface.addColumn({schema, tableName: tbl}, 'rentTimeUnit', {
       type: sequelize.INTEGER(11),
       allowNull: true,
       defaultValue: 0,
@@ -1099,10 +1224,10 @@ function* b_virtual_screen() {
 
 function* c_client_config() {
   var tbl = 'c_client_config';
-  var cols = yield queryInterface.describeTable(tbl);
+  var cols = yield queryInterface.describeTable(tbl, {schema});
 
   if (!cols.offLineMode) {
-    yield queryInterface.addColumn(tbl, 'offLineMode', {
+    yield queryInterface.addColumn({schema, tableName: tbl}, 'offLineMode', {
       type: sequelize.INTEGER(11),
       allowNull: true,
       defaultValue: 0,
@@ -1112,10 +1237,10 @@ function* c_client_config() {
 
 function* b_rent_setting() {
   var tbl = 'b_rent_setting';
-  var cols = yield queryInterface.describeTable(tbl);
+  var cols = yield queryInterface.describeTable(tbl, {schema});
 
   if (!cols.owner_price) {
-    yield queryInterface.addColumn(tbl, 'owner_price', {
+    yield queryInterface.addColumn({schema, tableName: tbl}, 'owner_price', {
       type: sequelize.DECIMAL(10, 2),
       allowNull: true,
       defaultValue: null,
@@ -1125,10 +1250,10 @@ function* b_rent_setting() {
 
 function* c_client_offline() {
   var tbl = 'c_client_offline';
-  var cols = yield queryInterface.describeTable(tbl);
+  var cols = yield queryInterface.describeTable(tbl, {schema});
 
   if (!cols.reminder) {
-    yield queryInterface.addColumn(tbl, 'reminder', {
+    yield queryInterface.addColumn({schema, tableName: tbl}, 'reminder', {
       type: sequelize.INTEGER(11),
       allowNull: true,
       defaultValue: 0,
@@ -1267,7 +1392,7 @@ function* cleanRedisACL() {
   var redis_cli = `redis-cli -h ${redisCfg.host} -p ${redisCfg.port} -a ${pwd} -n ${redisCfg.db}`;
   var subCmd = `${redis_cli} keys "ReactWebNative8Koa//[0-9]*/[0-9]*"`;
   var cmd = `${redis_cli} del ` + '`' + `${subCmd}` + '`';
-
+  shell.exec('chcp 65001');
   shell.exec(cmd, function (error, stdout, stderr) {
     if (error !== null) {
       console.log('exec error: ' + error);
@@ -1317,7 +1442,19 @@ function* development(t) {
   // yield b_virtual_screen_user_rent_seed(t);
   //restore acl table
   yield cleanModuleListDB(t);
+  yield b_user_seed(t);
+  yield b_user_role_seed(t);
+  yield b_default_program_effect_seed(t);
+  yield b_status_main_seed(t);
+  yield b_status_seed(t);
+  yield b_distribution_benefit_seed(t);
+  yield b_screen_match_method_seed(t);
+  yield b_location_type_seed(t);
+  yield b_mode_seed(t);
+  yield b_module_list_seed(t);
+  yield b_user_interest();
   yield b_module_seed(t);
+  yield b_role_seed(t);
   yield b_role_module_seed(t);
   yield b_rent_setting_seed(t);
   yield c_client_offline_seed(t);
@@ -1345,10 +1482,13 @@ co(function* () {
       autocommit: false,
     });
     if (program.migration) {
+      console.log('migration ...');
       yield migration();
     } else if (program.production) {
+      console.log('production ...');
       yield production(t);
     } else {
+      console.log('development ...');
       yield development(t);
     }
     yield t.commit();
