@@ -8,6 +8,7 @@ var sequelize = new Sequelize(configs.db.toString(), {
   logging: function () {},
   timezone: '+08:00',
   define: {
+    schema: 'db_user65', // 全局默认模式，视实际情况调整
     timestamps: false,
     freezeTableName: true,
     underscored: true,
@@ -29,7 +30,8 @@ fs.readdirSync(__dirname)
     try {
       //if(file.substring(0,2)!=="c_")
       //{
-      sequelize.import(path.join(__dirname, file));
+      require(path.join(__dirname, file))(sequelize, Sequelize.DataTypes);
+      // sequelize.import(path.join(__dirname, file));
       //console.log(file.substring(0,2));
       //}
     } catch (e) {
@@ -462,6 +464,38 @@ Object.keys(sequelize.models).forEach(function (modelName) {
         break;
       case 'b_user_monthly_cost':
         models[modelName].belongsTo(models.b_user);
+        break;
+      case 'lihy_students':
+        models[modelName].belongsTo(models.lihy_regions, {
+          foreignKey: 'lhy_region_id',
+          onDelete: 'SET NULL',
+        });
+        models[modelName].belongsTo(models.lihy_classes, {
+          foreignKey: 'lhy_class_id',
+          onDelete: 'SET NULL',
+        });
+        break;
+      case 'lihy_regions':
+        models[modelName].hasMany(models.lihy_Students, {
+          foreignKey: 'lhy_region_id',
+          onDelete: 'SET NULL',
+        });
+        break;
+      case 'lihy_classes':
+        models[modelName].hasMany(models.lihy_Students, {
+          foreignKey: 'lhy_class_id',
+          onDelete: 'SET NULL',
+        });
+        models[modelName].belongsTo(models.lihy_departments, {
+          foreignKey: 'lhy_department_id',
+          onDelete: 'SET NULL',
+        });
+        break;
+      case 'lihy_departments':
+        models[modelName].hasMany(models.lihy_classes, {
+          foreignKey: 'lhy_department_id',
+          onDelete: 'SET NULL',
+        });
         break;
       default:
         break;
