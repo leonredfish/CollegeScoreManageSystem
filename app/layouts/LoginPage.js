@@ -28,7 +28,7 @@ class LoginPage extends PureComponent {
     return (
       <View style={styles.container}>
         <Nav navs={this.navs} />
-        <ScrollableTabView
+        <View
           tabBarBackgroundColor="white"
           tabBarUnderlineStyle={{backgroundColor: '#18BEBC'}}
           tabBarActiveTextColor="#18BEBC"
@@ -39,12 +39,12 @@ class LoginPage extends PureComponent {
             callback={callback}
             routerName={routerName}
           />
-          <LoginCode
+          {/* <LoginCode
             tabLabel="验证码登录"
             navigation={navigation}
             routerName={routerName}
-          />
-        </ScrollableTabView>
+          /> */}
+        </View>
       </View>
     );
   }

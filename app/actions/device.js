@@ -62,6 +62,19 @@ export const getDevices = createAction(
   },
 );
 
+export const getStudents = createAction(
+  types.GET_STUDENTS,
+  async (query) => {
+    return await deviceService.getStudents(query);
+  },
+  ({resolved, rejected}) => {
+    return {
+      resolved,
+      rejected,
+    };
+  },
+);
+
 export const updateDevices = createAction(
   types.UPDATE_DEVICES,
   async (query) => {

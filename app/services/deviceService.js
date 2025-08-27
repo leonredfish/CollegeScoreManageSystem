@@ -34,6 +34,14 @@ export function getDevices(query = {}) {
   );
 }
 
+export function getStudents(query = {}) {
+  return requestService.get(config.api.studentListGET.path, {
+    perpage: 20,
+    page: 1,
+    ...query,
+  });
+}
+
 export function configDev(id, cfg, checkedLabel) {
   return requestService.put(config.api.devCfgPUT.path.replace(/:devDbid/, id), {
     name: cfg.name,

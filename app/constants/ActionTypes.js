@@ -89,3 +89,6 @@ export const GET_MY_DISGROUP = 'GET_MY_DISGROUP';
 export const DELETE_DISGROUP = 'DELETE_DISGROUP';
 export const UPDATA_GROUP_SCREEN = 'UPDATA_GROUP_SCREEN';
 export const GET_GROUP_SCREEN = 'GET_GROUP_SCREEN';
+
+// student
+export const GET_STUDENTS = 'GET_STUDENTS';

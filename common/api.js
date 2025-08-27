@@ -429,6 +429,18 @@ module.exports = {
     // }
   },
 
+  studentListGET: {
+    method: 'get',
+    name: '查询学生列表',
+    path: '/students',
+    roles: [
+      SUPER_ADMINER_ROLE_ID,
+      ROLE_OWNER_ID,
+      ROLE_OPERATOR_ID,
+      ROLE_USER_ID,
+    ],
+  },
+
   devCfgGET: {
     // 查询设备配置详情
     method: 'get',

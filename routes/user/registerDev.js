@@ -542,4 +542,6 @@ module.exports = (router) => {
       ndata,
     };
   }
+
+  // router.get(api.apiPath + api.studentListGET.path, getStudentsList);
 };

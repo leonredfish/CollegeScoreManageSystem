@@ -13,6 +13,7 @@ const initialState = {
   matchMethods: [],
   cycles: [],
   businessHours: [],
+  students: [],
 };
 
 export default function (state = initialState, action) {
@@ -28,6 +29,12 @@ export default function (state = initialState, action) {
       return {
         ...state,
         ndata: state.ndata.concat(payload.ndata),
+      };
+    case types.GET_STUDENTS:
+      console.log('payload', payload);
+      return {
+        ...state,
+        students: state.students.concat(payload.students),
       };
     case types.UPDATE_DEVICES:
       return {
