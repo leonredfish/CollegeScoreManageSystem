@@ -7,6 +7,7 @@ import {
   TextInput,
   Dimensions,
   StyleSheet,
+  FlatList,
 } from 'react-native';
 import Nav from '../components/Nav';
 import * as utils from '../utils';
@@ -28,7 +29,7 @@ class ConnectDevice extends PureComponent {
         onPress: props.navigation.toggleDrawer,
       },
       Center: {
-        text: '连接设备',
+        text: '人员管理',
       },
     };
     if (Platform.OS !== 'web') {
@@ -46,13 +47,13 @@ class ConnectDevice extends PureComponent {
 
   getSsid = () => {};
 
-  onSsidChangeText = (text) => {
+  onSsidChangeText = text => {
     this.setState({
       ssid: utils.trim(text),
     });
   };
 
-  onPwdChangeText = (text) => {
+  onPwdChangeText = text => {
     this.password = text;
   };
 
@@ -62,7 +63,7 @@ class ConnectDevice extends PureComponent {
         <View style={styles.inputRow}>
           <Text style={styles.inputHint}>输入 ssid:</Text>
           <TextInput
-            ref={(view) => {
+            ref={view => {
               this.textInput = view;
             }}
             style={styles.inputInput}
@@ -74,7 +75,7 @@ class ConnectDevice extends PureComponent {
         <View style={styles.inputRow}>
           <Text style={styles.inputHint}>输入 passwd:</Text>
           <TextInput
-            ref={(view) => {
+            ref={view => {
               this.textInput = view;
             }}
             secureTextEntry={true}
@@ -91,37 +92,12 @@ class ConnectDevice extends PureComponent {
   _renderId2() {
     return (
       <View style={styles.inputWrapper}>
-        <View style={styles.inputRow}>
-          <Text style={styles.inputHint}>输入 id2:</Text>
-          <TextInput
-            ref={(view) => {
-              this.textInput = view;
-            }}
-            style={styles.inputInput}
-            placeholder={this.id2}
-            onChangeText={(text) => {
-              this.id2 = text;
-            }}
-          />
-        </View>
-        <View style={styles.inputRow}>
-          <Text style={styles.inputHint}>输入 sign:</Text>
-          <TextInput
-            ref={(view) => {
-              this.textInput = view;
-            }}
-            style={styles.inputInput}
-            placeholder={this.sign}
-            onChangeText={(text) => {
-              this.sign = text;
-            }}
-          />
-        </View>
         <View style={styles.row}>
           <TouchableOpacity
             style={styles.registerButton}
-            onPress={this._onWifiBroadcast.bind(this)}>
-            <Text style={styles.buttonText}>连接设备</Text>
+            onPress={this._getStudentInfo.bind(this)}
+          >
+            <Text style={styles.buttonText}>学生信息</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -135,6 +111,12 @@ class ConnectDevice extends PureComponent {
       actions.updateDevices();
       actions.toast('注册成功');
     });
+  }
+
+  _getStudentInfo() {
+    const {actions} = this.props;
+
+    actions.getStudents({});
   }
 
   distribution() {}
@@ -152,13 +134,29 @@ class ConnectDevice extends PureComponent {
     }
   }
 
+  renderStudent = ({item}) => {
+    return (
+      <Text key={item.lhy_student_number} style={styles.subTitle}>
+        {item.lhy_student_number} {item.lhy_student_name} {item.lhy_region_id}
+      </Text>
+    );
+  };
+
   render() {
-    const {navigation} = this.props;
+    const {navigation, students} = this.props;
+
     return (
       <View style={styles.container}>
         <Nav navs={this.navs} />
 
         {Platform.OS === 'web' && this._renderId2()}
+        <View style={{flex: 1}}>
+          <FlatList
+            style={styles.subTitle}
+            data={students}
+            renderItem={this.renderStudent}
+          />
+        </View>
       </View>
     );
   }
@@ -205,5 +203,6 @@ export const LayoutComponent = ConnectDevice;
 export function mapStateToProps(state) {
   return {
     devices: state.device.ndata,
+    students: state.device.students,
   };
 }

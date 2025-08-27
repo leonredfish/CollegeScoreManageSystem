@@ -82,7 +82,7 @@ class User extends PureComponent {
         <View style={styles.container}>
           <TouchableOpacity style={[styles.row]} onPress={this.toConnectDevice}>
             <View>
-              <Text style={styles.rowText}>设备管理</Text>
+              <Text style={styles.rowText}>人员管理</Text>
             </View>
           </TouchableOpacity>
         </View>
