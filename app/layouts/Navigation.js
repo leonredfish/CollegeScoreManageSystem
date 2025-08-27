@@ -19,9 +19,10 @@ let lastBackPressed = null;
 
 class Navigation extends PureComponent {
   componentDidUpdate(prevProps, prevState) {
-    if (this.props.forbidden403 !== prevProps.forbidden403) {
-      this.navigator.props.navigation.navigate('LoginPage');
-    }
+    // if (this.props.forbidden403 !== prevProps.forbidden403) {
+    //   console.warn(this.props.navigation);
+    //   this.navigator.props.navigation.navigate('LoginPage');
+    // }
   }
 
   componentDidMount() {
