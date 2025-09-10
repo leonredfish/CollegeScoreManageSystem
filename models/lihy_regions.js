@@ -1,6 +1,6 @@
 module.exports = function (sequelize, DataTypes) {
   return sequelize.define(
-    'LihyRegions',
+    'lihy_regions',
     {
       lhy_region_id: {
         type: DataTypes.INTEGER,
@@ -14,7 +14,7 @@ module.exports = function (sequelize, DataTypes) {
       },
     },
     {
-      tableName: 'lihy_Regions',
+      tableName: 'lihy_regions',
       timestamps: false, // Disable createdAt and updatedAt fields
     },
   );

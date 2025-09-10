@@ -1,6 +1,6 @@
 module.exports = function (sequelize, DataTypes) {
   return sequelize.define(
-    'lihy_Classes',
+    'lihy_classes',
     {
       lhy_class_id: {
         type: DataTypes.INTEGER,
@@ -14,14 +14,14 @@ module.exports = function (sequelize, DataTypes) {
       lhy_department_id: {
         type: DataTypes.INTEGER,
         references: {
-          model: 'lihy_Departments',
+          model: 'lihy_departments',
           key: 'lhy_department_id',
         },
         onDelete: 'CASCADE',
       },
     },
     {
-      tableName: 'lihy_Classes',
+      tableName: 'lihy_classes',
       timestamps: false,
       uniqueKeys: {
         unique_class_department: {

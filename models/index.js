@@ -8,7 +8,7 @@ var sequelize = new Sequelize(configs.db.toString(), {
   logging: function () {},
   timezone: '+08:00',
   define: {
-    schema: 'db_user65', // 全局默认模式，视实际情况调整
+    // schema: 'db_user65', // 全局默认模式，视实际情况调整
     timestamps: false,
     freezeTableName: true,
     underscored: true,
@@ -476,13 +476,13 @@ Object.keys(sequelize.models).forEach(function (modelName) {
         });
         break;
       case 'lihy_regions':
-        models[modelName].hasMany(models.lihy_Students, {
+        models[modelName].hasMany(models.lihy_students, {
           foreignKey: 'lhy_region_id',
           onDelete: 'SET NULL',
         });
         break;
       case 'lihy_classes':
-        models[modelName].hasMany(models.lihy_Students, {
+        models[modelName].hasMany(models.lihy_students, {
           foreignKey: 'lhy_class_id',
           onDelete: 'SET NULL',
         });
