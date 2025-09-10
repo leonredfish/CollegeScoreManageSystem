@@ -129,7 +129,7 @@ module.exports = function (sequelize, DataTypes) {
     {
       tableName: 'b_virtual_screen',
       timestamps: false,
-      schema: 'db_user65', //change it to your schema
+      // schema: 'db_user65', //change it to your schema
       freezeTableName: true,
     },
   );
