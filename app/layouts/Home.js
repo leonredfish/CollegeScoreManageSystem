@@ -28,6 +28,12 @@ class About extends PureComponent {
     this.tapCount = 0;
   }
 
+  componentDidUpdate(prevProps, prevState) {
+    if (this.props.forbidden403 !== prevProps.forbidden403) {
+      console.warn(this.props.navigation);
+      this.props.navigation.navigate('LoginPage');
+    }
+  }
   tap = () => {
     const {actions} = this.props;
     this.tapCount++;
@@ -258,5 +264,5 @@ const styles = StyleSheet.create({
 
 export const LayoutComponent = About;
 export function mapStateToProps(state) {
-  return {};
+  return {forbidden403: state.utils.forbidden403};
 }

@@ -18,12 +18,6 @@ const Utils = connectComponent(UtilsComponent);
 let lastBackPressed = null;
 
 class Navigation extends PureComponent {
-  componentDidUpdate(prevProps, prevState) {
-    // if (this.props.forbidden403 !== prevProps.forbidden403) {
-    //   console.warn(this.props.navigation);
-    //   this.navigator.props.navigation.navigate('LoginPage');
-    // }
-  }
 
   componentDidMount() {
     Platform.OS !== 'web' && setRootViewBackgroundColor(config.backgroundColor);
@@ -71,7 +65,6 @@ const styles = StyleSheet.create({
 
 const mapStateToProps = (state) => ({
   nav: state.nav,
-  forbidden403: state.utils.forbidden403,
 });
 
 export default connect(mapStateToProps)(Navigation);
