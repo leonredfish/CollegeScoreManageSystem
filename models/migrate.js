@@ -1494,8 +1494,8 @@ co(function* () {
     yield t.commit();
     console.log('finished ...');
   } catch (e) {
-    yield t.rollback();
     console.log(e);
+    yield t.rollback();
     console.log('rollback!...');
     process.exit(1);
   }
