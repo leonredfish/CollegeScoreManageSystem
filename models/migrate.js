@@ -1058,10 +1058,10 @@ function* b_screen_match_method_seed(t) {
 
 function* c_client_list() {
   var tbl = 'c_client_list';
-  var cols = yield queryInterface.describeTable(tbl, {schema});
+  var cols = yield queryInterface.describeTable(tbl, {});
 
   if (!cols.remove_date) {
-    yield queryInterface.addColumn({schema, tableName: tbl}, 'remove_date', {
+    yield queryInterface.addColumn({tableName: tbl}, 'remove_date', {
       type: sequelize.DATE,
       allowNull: true,
       autoIncrement: false,
@@ -1117,10 +1117,10 @@ function* c_client_list_seed(t) {
 
 function* b_user_interest() {
   var tbl = 'b_user_interest';
-  var cols = yield queryInterface.describeTable(tbl, {schema});
+  var cols = yield queryInterface.describeTable(tbl, {});
 
   if (!cols.status) {
-    yield queryInterface.addColumn({schema, tableName: tbl}, 'status', {
+    yield queryInterface.addColumn({tableName: tbl}, 'status', {
       type: sequelize.INTEGER(11),
       allowNull: false,
       autoIncrement: false,
@@ -1130,7 +1130,7 @@ function* b_user_interest() {
   }
 
   if (!cols.rdate) {
-    yield queryInterface.addColumn({schema, tableName: tbl}, 'rdate', {
+    yield queryInterface.addColumn({tableName: tbl}, 'rdate', {
       type: sequelize.DATE,
       allowNull: true,
       autoIncrement: false,
@@ -1197,10 +1197,10 @@ function* removeIndex(tableName, columnName) {
 
 function* b_user() {
   var tbl = 'b_user';
-  var cols = yield queryInterface.describeTable(tbl, {schema});
+  var cols = yield queryInterface.describeTable(tbl, {});
 
   if (!cols.referral_code) {
-    yield queryInterface.addColumn({schema, tableName: tbl}, 'referral_code', {
+    yield queryInterface.addColumn({tableName: tbl}, 'referral_code', {
       type: sequelize.STRING(5),
       allowNull: true,
       defaultValue: null,
@@ -1211,10 +1211,10 @@ function* b_user() {
 
 function* b_virtual_screen() {
   var tbl = 'b_virtual_screen';
-  var cols = yield queryInterface.describeTable(tbl, {schema});
+  var cols = yield queryInterface.describeTable(tbl, {});
 
   if (!cols.rentTimeUnit) {
-    yield queryInterface.addColumn({schema, tableName: tbl}, 'rentTimeUnit', {
+    yield queryInterface.addColumn({tableName: tbl}, 'rentTimeUnit', {
       type: sequelize.INTEGER(11),
       allowNull: true,
       defaultValue: 0,
@@ -1224,10 +1224,10 @@ function* b_virtual_screen() {
 
 function* c_client_config() {
   var tbl = 'c_client_config';
-  var cols = yield queryInterface.describeTable(tbl, {schema});
+  var cols = yield queryInterface.describeTable(tbl, {});
 
   if (!cols.offLineMode) {
-    yield queryInterface.addColumn({schema, tableName: tbl}, 'offLineMode', {
+    yield queryInterface.addColumn({tableName: tbl}, 'offLineMode', {
       type: sequelize.INTEGER(11),
       allowNull: true,
       defaultValue: 0,
@@ -1237,10 +1237,10 @@ function* c_client_config() {
 
 function* b_rent_setting() {
   var tbl = 'b_rent_setting';
-  var cols = yield queryInterface.describeTable(tbl, {schema});
+  var cols = yield queryInterface.describeTable(tbl, {});
 
   if (!cols.owner_price) {
-    yield queryInterface.addColumn({schema, tableName: tbl}, 'owner_price', {
+    yield queryInterface.addColumn({tableName: tbl}, 'owner_price', {
       type: sequelize.DECIMAL(10, 2),
       allowNull: true,
       defaultValue: null,
@@ -1250,10 +1250,10 @@ function* b_rent_setting() {
 
 function* c_client_offline() {
   var tbl = 'c_client_offline';
-  var cols = yield queryInterface.describeTable(tbl, {schema});
+  var cols = yield queryInterface.describeTable(tbl, {});
 
   if (!cols.reminder) {
-    yield queryInterface.addColumn({schema, tableName: tbl}, 'reminder', {
+    yield queryInterface.addColumn({tableName: tbl}, 'reminder', {
       type: sequelize.INTEGER(11),
       allowNull: true,
       defaultValue: 0,
@@ -1443,6 +1443,7 @@ function* development(t) {
   //restore acl table
   yield cleanModuleListDB(t);
   yield b_user_seed(t);
+  yield b_role_seed(t);
   yield b_user_role_seed(t);
   yield b_default_program_effect_seed(t);
   yield b_status_main_seed(t);
@@ -1454,7 +1455,6 @@ function* development(t) {
   yield b_module_list_seed(t);
   yield b_user_interest();
   yield b_module_seed(t);
-  yield b_role_seed(t);
   yield b_role_module_seed(t);
   yield b_rent_setting_seed(t);
   yield c_client_offline_seed(t);
