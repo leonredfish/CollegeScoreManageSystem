@@ -1,5 +1,15 @@
 import React, {PureComponent} from 'react';
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {
+  Alert,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  Modal,
+  TouchableWithoutFeedback,
+  FlatList,
+  TouchableHighlight,
+} from 'react-native';
 import Nav from '../components/Nav';
 import ErrorHandle from '../components/base/ErrorHandle';
 import * as LoginPleaseComponent from './LoginPlease';
@@ -16,6 +26,7 @@ class User extends PureComponent {
       modeDialogVisible: false,
       avatarSource: null,
       originalUrl: null,
+      modalVisible: false,
     };
     this.navs = {
       Center: {
@@ -37,6 +48,11 @@ class User extends PureComponent {
 
   toConnectDevice = () => this.props.navigation.navigate('ConnectDevice');
 
+  insertStudent = () => {
+    this.openModal();
+    console.log('test');
+  };
+
   showAlertDialog = () => {
     this.setState({
       modeDialogVisible: true,
@@ -47,6 +63,14 @@ class User extends PureComponent {
     this.setState({
       modeDialogVisible: false,
     });
+  };
+
+  closeModal = () => {
+    this.setState({modalVisible: false});
+  };
+
+  openModal = () => {
+    this.setState({modalVisible: true});
   };
 
   render() {
@@ -69,6 +93,23 @@ class User extends PureComponent {
     return (
       <View style={styles.viewContainer}>
         <Nav navs={this.navs} />
+
+        <Modal
+          transparent={true}
+          visible={this.state.modalVisible}
+          // onRequestClose={onRequestClose}
+        >
+          <TouchableWithoutFeedback onPress={this.closeModal}>
+            <View style={{width: 500, height: 500, backgroundColor: 'gray'}}>
+              <View>
+                <View onLayout={this._handleLayoutTitle} style={[styles.title]}>
+                  <Text style={[styles.titleText]}>{'增加学生'}</Text>
+                </View>
+              </View>
+            </View>
+          </TouchableWithoutFeedback>
+        </Modal>
+
         <View style={styles.bgWall}>
           <TouchableOpacity
             style={styles.userInfoContainer}
@@ -82,7 +123,14 @@ class User extends PureComponent {
         <View style={styles.container}>
           <TouchableOpacity style={[styles.row]} onPress={this.toConnectDevice}>
             <View>
-              <Text style={styles.rowText}>人员管理</Text>
+              <Text style={styles.rowText}>学生管理</Text>
+            </View>
+          </TouchableOpacity>
+        </View>
+        <View style={styles.container}>
+          <TouchableOpacity style={[styles.row]} onPress={this.insertStudent}>
+            <View>
+              <Text style={styles.rowText}>增加学生</Text>
             </View>
           </TouchableOpacity>
         </View>
