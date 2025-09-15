@@ -9,6 +9,7 @@ import {
   TouchableWithoutFeedback,
   FlatList,
   TouchableHighlight,
+  TextInput,
 } from 'react-native';
 import Nav from '../components/Nav';
 import ErrorHandle from '../components/base/ErrorHandle';
@@ -16,6 +17,7 @@ import * as LoginPleaseComponent from './LoginPlease';
 import * as BindMobile from './BindMobile';
 import LoginPleaseMixin from './LoginPleaseMixin';
 import connectComponent from '../utils/connectComponent';
+import {status} from '../../common/Defines';
 
 const LoginPlease = connectComponent(LoginPleaseComponent);
 
@@ -27,6 +29,47 @@ class User extends PureComponent {
       avatarSource: null,
       originalUrl: null,
       modalVisible: false,
+      number: '',
+      name: '',
+      gender: '',
+      age: '',
+      region_id: '',
+      credit: '',
+      class_id: '',
+      edate: '',
+      stu_status: '',
+
+      formFields: [
+        {key: 'number', label: '学号', placeholder: '请输入学号', value: ''},
+        {key: 'name', label: '姓名', placeholder: '请输入姓名', value: ''},
+        {key: 'gender', label: '性别', placeholder: '请输入性别', value: ''},
+        {key: 'age', label: '年龄', placeholder: '请输入年龄', value: ''},
+        {
+          key: 'region_id',
+          label: '地区ID',
+          placeholder: '请输入地区ID',
+          value: '',
+        },
+        {key: 'credit', label: '学分', placeholder: '请输入学分', value: ''},
+        {
+          key: 'class_id',
+          label: '班级ID',
+          placeholder: '请输入班级ID',
+          value: '',
+        },
+        {
+          key: 'edate',
+          label: '入学日期',
+          placeholder: '请输入入学日期',
+          value: '',
+        },
+        {
+          key: 'stu_status',
+          label: '学生状态',
+          placeholder: '请输入学生状态',
+          value: '',
+        },
+      ],
     };
     this.navs = {
       Center: {
@@ -73,6 +116,32 @@ class User extends PureComponent {
     this.setState({modalVisible: true});
   };
 
+  handleInputChange = (id, text) => {
+    const updatedFormFields = this.state.formFields.map(field =>
+      field.key === id ? {...field, value: text} : field,
+    );
+    this.setState({formFields: updatedFormFields});
+  };
+
+  renderFormField = ({item}) => {
+    return (
+      <View style={styles.inputContainer}>
+        <Text style={styles.label}>{item.label}</Text>
+        <TextInput
+          style={[styles.input, item.multiline && styles.multilineInput]}
+          placeholder={item.placeholder}
+          value={item.value}
+          onChangeText={text => this.handleInputChange(item.key, text)}
+          autoCapitalize={item.autoCapitalize || 'sentences'}
+          keyboardType={item.keyboardType || 'default'}
+          secureTextEntry={item.secureTextEntry || false}
+          multiline={item.multiline || false}
+          numberOfLines={item.numberOfLines || 1}
+        />
+      </View>
+    );
+  };
+
   render() {
     const {navigation, userInfo} = this.props;
 
@@ -93,27 +162,67 @@ class User extends PureComponent {
     return (
       <View style={styles.viewContainer}>
         <Nav navs={this.navs} />
-
-        <Modal
-          transparent={true}
-          visible={this.state.modalVisible}
-          // onRequestClose={onRequestClose}
-        >
-          <TouchableWithoutFeedback onPress={this.closeModal}>
+        <TouchableWithoutFeedback>
+          <Modal
+            transparent={true}
+            visible={this.state.modalVisible}
+            onRequestClose={this.closeModal}
+          >
             <View style={{width: 500, height: 500, backgroundColor: 'gray'}}>
               <View>
                 <View onLayout={this._handleLayoutTitle} style={[styles.title]}>
-                  <Text style={[styles.titleText]}>{'增加学生'}</Text>
+                  <Text style={{alignItems: 'center'}}>{'增加学生'}</Text>
                 </View>
+                <FlatList
+                  style={{padding: 10, backgroundColor: 'white'}}
+                  data={this.state.formFields}
+                  renderItem={this.renderFormField}
+                  keyExtractor={item => item.key}
+                />
+                <TouchableHighlight
+                  style={{
+                    backgroundColor: '#2D343B',
+                    alignItems: 'center',
+                    padding: 10,
+                  }}
+                  onPress={() => {
+                    const studentData = {};
+                    this.state.formFields.forEach(field => {
+                      studentData[field.key] = field.value;
+                    });
+                    const {actions} = this.props;
+                    actions.insertStudent(studentData, data => {
+                      if (data.status == status.success) {
+                        Alert.alert('成功', '学生增加成功', [
+                          {text: 'OK', onPress: () => this.closeModal()},
+                        ]);
+                      } else {
+                        Alert.alert('失败', data.msg || '学生增加失败');
+                      }
+                    });
+                  }}
+                >
+                  <Text style={{color: 'white'}}>提交</Text>
+                </TouchableHighlight>
+                <TouchableHighlight
+                  onPress={this.closeModal}
+                  style={{
+                    backgroundColor: '#2D343B',
+                    alignItems: 'center',
+                    padding: 10,
+                  }}
+                >
+                  <Text style={{color: 'white'}}>关闭</Text>
+                </TouchableHighlight>
               </View>
             </View>
-          </TouchableWithoutFeedback>
-        </Modal>
-
+          </Modal>
+        </TouchableWithoutFeedback>
         <View style={styles.bgWall}>
           <TouchableOpacity
             style={styles.userInfoContainer}
-            onPress={this.toUserSetting}>
+            onPress={this.toUserSetting}
+          >
             <Text style={styles.userInfoNameText}>
               {userInfo.name || userInfo.phone}
             </Text>
@@ -212,6 +321,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 16,
+    alignItems: 'center',
   },
   titleWrapper: {
     paddingLeft: 10,
