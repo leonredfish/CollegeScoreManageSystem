@@ -42,6 +42,10 @@ export function getStudents(query = {}) {
   });
 }
 
+export function insertStudent(query = {}) {
+  return requestService.post(config.api.studentInsert.path, query);
+}
+
 export function configDev(id, cfg, checkedLabel) {
   return requestService.put(config.api.devCfgPUT.path.replace(/:devDbid/, id), {
     name: cfg.name,

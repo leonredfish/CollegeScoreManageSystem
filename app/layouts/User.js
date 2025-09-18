@@ -116,6 +116,22 @@ class User extends PureComponent {
     this.setState({modalVisible: true});
   };
 
+  _insertStudentInfo = () => {
+    const {actions} = this.props;
+
+    actions.insertStudent({
+      number: this.state.number,
+      name: this.state.name,
+      gender: this.state.gender,
+      age: this.state.age,
+      region_id: this.state.region_id,
+      credit: this.state.credit,
+      class_id: this.state.class_id,
+      edate: this.state.edate,
+      stu_status: this.state.stu_status,
+    });
+  };
+
   handleInputChange = (id, text) => {
     const updatedFormFields = this.state.formFields.map(field =>
       field.key === id ? {...field, value: text} : field,

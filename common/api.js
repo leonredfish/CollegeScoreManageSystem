@@ -441,6 +441,18 @@ module.exports = {
     ],
   },
 
+  studentInsert: {
+    method: 'post',
+    name: '插入学生列表',
+    path: '/student',
+    roles: [
+      SUPER_ADMINER_ROLE_ID,
+      ROLE_OWNER_ID,
+      ROLE_OPERATOR_ID,
+      ROLE_USER_ID,
+    ],
+  },
+
   devCfgGET: {
     // 查询设备配置详情
     method: 'get',

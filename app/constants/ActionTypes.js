@@ -92,3 +92,4 @@ export const GET_GROUP_SCREEN = 'GET_GROUP_SCREEN';
 
 // student
 export const GET_STUDENTS = 'GET_STUDENTS';
+export const INSERT_STUDENT = 'INSERT_STUDENT';

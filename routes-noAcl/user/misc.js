@@ -61,4 +61,70 @@ module.exports = (router) => {
       students,
     };
   }
+  router.post(api.apiPath + api.studentInsert.path, insertStudent);
+  function* insertStudent() {
+    // const testData = {
+    //   lhy_student_number: 'S2023021',
+    //   lhy_student_name: '孙立人',
+    //   lhy_student_gender: '男',
+    //   lhy_student_age: 20,
+    //   lhy_region_id: 1,
+    //   lhy_student_total_credits: 8,
+    //   lhy_class_id: 1,
+    //   lhy_enrollment_date: '2023-09-01',
+    //   lhy_student_status: '在读',
+    // };
+    const body = this.request.body;
+    console.log('请求体 body:', body);
+
+    console.log('测试数据:', JSON.stringify(body, null, 2));
+
+    try {
+      // 1. 首先尝试构建实例但不保存
+      const studentInstance = lihy_students.build({
+        lhy_student_number: body.number,
+        lhy_student_name: body.name,
+        lhy_student_gender: body.gender,
+        lhy_student_age: parseInt(body.age),
+        lhy_region_id: body.region_id ? parseInt(body.region_id) : null,
+        lhy_student_total_credits: body.credit ? parseInt(body.credit) : 0,
+        lhy_class_id: body.class_id ? parseInt(body.class_id) : null,
+        lhy_enrollment_date: body.edate ? body.edate : new Date(),
+        lhy_student_status: body.stu_status ? body.stu_status : '在读',
+      });
+      console.log('构建的实例:', studentInstance.toJSON());
+
+      // 2. 验证实例
+      yield studentInstance.validate();
+      console.log('实例验证成功');
+
+      // 3. 保存实例
+      const newStudent = yield studentInstance.save();
+      console.log('保存成功:', newStudent.toJSON());
+
+      this.body = {success: true, data: newStudent};
+      this.status = 200;
+    } catch (err) {
+      console.error('错误详情:', err);
+
+      // 检查是否是验证错误
+      if (err.name === 'SequelizeValidationError') {
+        const errorDetails = err.errors.map(e => ({
+          field: e.path,
+          value: e.value,
+          message: e.message,
+        }));
+
+        console.error('验证错误详情:', errorDetails);
+        this.status = 400;
+        this.body = {error: '数据验证失败', details: errorDetails};
+      } else {
+        this.status = 500;
+        this.body = {error: '插入失败', message: err.message};
+      }
+    }
+
+    console.log('=== 结束处理插入请求 ===');
+    return;
+  }
 };

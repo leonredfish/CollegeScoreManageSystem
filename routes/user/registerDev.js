@@ -28,6 +28,7 @@ module.exports = (router) => {
   var userInterestNextLevelTbl = db.models.b_user_interest_next_level;
   var virtualScreenUserRentTbl = db.models.b_virtual_screen_user_rent;
   var virtualScreenUserRent01Tbl = db.models.b_virtual_screen_user_rent_mode_01;
+  var lihy_students = db.models.lihy_students;
 
   //POST: /api/v0001/users/${userDbid}/managedDevices/devId/${devId}
   //Product_id = YID = devId
